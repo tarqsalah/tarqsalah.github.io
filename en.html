@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarig Mohamed</title>
+<meta name="description" content="Tarig Mohamed — civil engineer and hydrologist. DBO Technical Engineer at Uisce Éireann; researcher in groundwater drought and machine learning.">
+<meta property="og:title" content="Tarig Mohamed">
+<meta property="og:description" content="Civil engineer and hydrologist working on water and wastewater infrastructure in Ireland, with research on groundwater drought.">
+<meta property="og:image" content="https://tarqsalah.github.io/assets/img/me.jpg">
+<link rel="alternate" hreflang="ar" href="https://tarqsalah.github.io/">
+<link rel="alternate" hreflang="en" href="https://tarqsalah.github.io/en.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Noto+Naskh+Arabic:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0d171c);
+  --ink:light-dark(#102a33,#e4ecef);
+  --soft:light-dark(#4b6270,#9fb3bd);
+  --rule:light-dark(#d9e2e6,#24343c);
+  --water:light-dark(#1d5f8a,#17486a);
+  --water-ink:#f2f7fa;
+  --sand:#f1d39a;
+  --link:light-dark(#1d5f8a,#8cc3e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 100;overflow-x:clip}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sand);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+
+/* hero */
+.hero{background:var(--water);color:var(--water-ink);padding-bottom:0}
+.hero a{color:var(--water-ink)}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+nav .home{font-weight:700;text-decoration:none;font-variation-settings:"wdth" 112}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;display:inline-block;padding:10px 0;opacity:.85}
+nav ul a:hover{opacity:1;text-decoration:underline}
+nav ul a[lang=ar]{font-family:"Noto Naskh Arabic",serif}
+.name{margin:clamp(40px,7vw,88px) 0 0;font-weight:800;font-size:clamp(48px,9.5vw,132px);line-height:.95;letter-spacing:-.02em;font-variation-settings:"wdth" 125;text-wrap:balance}
+.ar{text-align:left;font-family:"Noto Naskh Arabic",serif;font-weight:500;font-size:clamp(22px,2.6vw,32px);margin:14px 0 0;opacity:.8}
+.role{max-width:62ch;font-size:clamp(17px,1.6vw,20px);margin:18px 0 0;opacity:.95}
+.fig{position:relative;height:clamp(220px,32vw,380px);margin-top:clamp(28px,4vw,48px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cap{font-size:13px;opacity:.75;margin:0;padding:12px 0 18px;max-width:70ch}
+.trace{fill:none;stroke:var(--water-ink);stroke-width:1.6;stroke-linejoin:round}
+.dry{fill:var(--sand);opacity:.85}
+.thr{stroke:var(--sand);stroke-width:1;stroke-dasharray:4 5}
+.zero{stroke:rgba(242,247,250,.28);stroke-width:1}
+.tick{fill:rgba(242,247,250,.7);font-size:12px}
+.lab{fill:var(--sand);font-size:13px;font-weight:600}
+@media (prefers-reduced-motion:no-preference){
+  .trace.anim{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 2.6s cubic-bezier(.4,0,.2,1) .2s forwards}
+  .dry.anim{opacity:0;animation:fade .8s ease 2.4s forwards}
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:.85}}
+
+/* log sections */
+section{border-top:1px solid var(--rule)}
+.sec{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:clamp(16px,4vw,64px)}
+h2{font-size:clamp(28px,3.2vw,40px);line-height:1.05;margin:0;font-weight:750;font-variation-settings:"wdth" 118;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;margin:0 0 6px;font-weight:650}
+.body>p{max-width:66ch;margin:0 0 1em}
+.body>p:last-child{margin-bottom:0}
+.muted{color:var(--soft)}
+
+.about{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:32px;align-items:start}
+.photo{position:relative;width:180px;aspect-ratio:4/5;background:var(--water);color:var(--water-ink);display:grid;place-items:center;font-weight:800;font-size:48px;font-variation-settings:"wdth" 125;overflow:hidden;border-radius:2px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+.paper{border-left:3px solid var(--water);padding:4px 0 4px 20px;margin:0 0 28px;max-width:70ch}
+.paper p{margin:6px 0 0}
+.methods{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0 0}
+.methods li{font-size:14px;padding:4px 10px;border:1px solid var(--rule);border-radius:999px;white-space:nowrap}
+
+table{border-collapse:collapse;width:100%;max-width:760px;font-size:16px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--soft)}
+td.yr{white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.path{list-style:none;margin:0;padding:0;max-width:70ch}
+.path li{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.path li:first-child{padding-top:0}
+.when{font-variant-numeric:tabular-nums;color:var(--soft);font-size:15px;padding-top:2px}
+.path p{margin:2px 0 0;color:var(--soft);font-size:16px}
+
+.contact{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;border-radius:2px}
+.btn:hover{background:var(--ink);color:var(--bg)}
+footer{background:var(--water);color:var(--water-ink);font-size:14px}
+footer a{color:var(--water-ink)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+@media(max-width:760px){
+  .sec{grid-template-columns:minmax(0,1fr)}
+  .about{grid-template-columns:minmax(0,1fr)}
+  .photo{width:140px;order:-1}
+}
+@media(max-width:600px){
+  table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}
+  .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}
+  .stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--soft)}
+  .stack td:empty{display:none}
+  .path li{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="home" href="#top" id="top">Tarig Mohamed</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#path">Path</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="./" lang="ar" hreflang="ar" dir="rtl">العربية</a></li>
+      </ul>
+    </nav>
+    <h1 class="name">Tarig Mohamed</h1>
+    <p class="ar" lang="ar" dir="rtl">طارق صلاح</p>
+    <p class="role">Civil engineer and hydrologist in Dublin. I deliver water and wastewater treatment projects at Uisce Éireann, and I research how groundwater drought develops — and how to see it coming.</p>
+    <div class="fig" id="fig" role="img" aria-label="An illustrative groundwater index trace over three decades, with the months that fall below the drought threshold shaded."><svg id="hydro"></svg></div>
+    <p class="cap">Illustrative standardised groundwater index, monthly. Shaded months sit below the drought threshold — the signal my research models learn to predict.</p>
+  </div>
+</header>
+
+<main>
+  <section class="band" id="about">
+    <div class="wrap sec">
+      <h2>About</h2>
+      <div class="about">
+        <div class="body">
+          <p>I work at the meeting point of water, people and the environment. Most of my time goes into infrastructure: making sure treatment plants that serve the East of Ireland are designed, built and operated well. The rest goes into data — using machine learning to understand how climate variability and human activity shape groundwater, especially during droughts.</p>
+          <p>I was born in Sudan and started school in Saudi Arabia before returning to Sudan to study civil engineering at the University of Khartoum. After working in planning and cost engineering, I moved to Ireland for an MPhil by research at TU Dublin, funded by Geological Survey Ireland.</p>
+          <p>I believe curiosity, collaboration and creativity are how we build a more resilient future — and I try to practise that outside work too.</p>
+        </div>
+        <div class="photo" aria-hidden="true">
+          <img src="assets/img/me.jpg" alt="" onerror="this.remove()">
+          <span>TM</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="work">
+    <div class="wrap sec">
+      <h2>Work</h2>
+      <div class="body">
+        <h3>DBO Technical Engineer, Uisce Éireann</h3>
+        <p class="muted">Since November 2026</p>
+        <p>I support the delivery of Design-Build-Operate contracts at water and wastewater treatment plants in the East region, including Ringsend and Vartry.</p>
+        <p>Before this I was a Graduate Civil Engineer in the Infrastructure Delivery Directorate, on the Ringsend frontline team in Asset Operations. I joined Uisce Éireann in September 2025.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="research">
+    <div class="wrap sec">
+      <h2>Research</h2>
+      <div class="body">
+        <p>Groundwater droughts in temperate climates like Ireland's are often treated as rare, so they are rarely studied — yet they reach water supply, farming and ecosystems slowly and quietly. My MPhil built Ireland's first early-warning model for groundwater drought, using ensemble machine learning on records from the national monitoring network.</p>
+        <div class="paper">
+          <h3>Defining and predicting groundwater drought dynamics in a temperate maritime region using Standardised Groundwater Index (SGI) and ensemble machine learning</h3>
+          <p class="muted">Tarig Mohamed, Ahmed Elssidig Nasr, Paul Hynds · <i>Ecological Informatics</i>, 2026 · open access</p>
+          <p><a href="https://doi.org/10.1016/j.ecoinf.2026.104107">Read the paper</a></p>
+          <ul class="methods" aria-label="Methods">
+            <li>SGI</li><li>Random Forest</li><li>XGBoost</li><li>SMOTEBoost</li><li>RUSBoost</li><li>R</li>
+          </ul>
+        </div>
+        <table class="stack">
+          <thead><tr><th>Year</th><th>Where</th><th>What</th></tr></thead>
+          <tbody>
+            <tr><td class="yr">2025</td><td>EGU General Assembly, Vienna</td><td><a href="https://meetingorganizer.copernicus.org/EGU25/EGU25-9278.html">Predicting groundwater drought in Ireland using a machine learning ensemble</a></td></tr>
+            <tr><td class="yr">2025</td><td>Environ 2025</td><td>Conference presentation</td></tr>
+            <tr><td class="yr">2025</td><td>IGRM 2025</td><td>Poster — Irish Geological Association Student Poster Award</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="path">
+    <div class="wrap sec">
+      <h2>Path</h2>
+      <ol class="path">
+        <li><span class="when">Early years</span><div><h3>University of Khartoum</h3><p>BSc in Civil Engineering.</p></div></li>
+        <li><span class="when">Industry</span><div><h3>Planning and cost engineering</h3><p>Project planning and cost control before moving into research.</p></div></li>
+        <li><span class="when">MPhil</span><div><h3>TU Dublin</h3><p>MPhil by research in hydrology, funded by Geological Survey Ireland.</p></div></li>
+        <li><span class="when">Sep 2025</span><div><h3>Uisce Éireann</h3><p>Graduate Civil Engineer, Ringsend frontline team.</p></div></li>
+        <li><span class="when">Nov 2026</span><div><h3>DBO Technical Engineer</h3><p>Design-Build-Operate delivery, East region.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="beyond">
+    <div class="wrap sec">
+      <h2>Beyond work</h2>
+      <div class="body">
+        <p>I help run Sudanese Scholars Ireland, a community for Sudanese students, graduates and academics at Irish universities and colleges, and I volunteer with junior students finding their way.</p>
+        <p>Otherwise you'll find me hiking, playing football, swimming, or reading poetry.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="contact">
+    <div class="wrap sec">
+      <h2>Contact</h2>
+      <div class="body">
+        <p>Happy to talk about groundwater, water infrastructure, or research collaboration.</p>
+        <div class="contact">
+          <a class="btn" href="https://www.linkedin.com/in/tarqmohamed">LinkedIn</a>
+          <a class="btn" href="https://github.com/tarqsalah">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <span>© 2026 Tarig Mohamed</span>
+    <span>Dublin, Ireland · <a href="./" lang="ar" hreflang="ar">العربية</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const N = 372, start = 1995;
+  let ar = 0; const raw = [];
+  for (let i = 0; i < N; i++) {
+    ar = 0.86 * ar + (rnd() - 0.5) * 0.9;
+    raw.push(Math.sin((i / 12) * 2 * Math.PI) * 0.55 + Math.sin(i / 52) * 0.75 + Math.sin(i / 19 + 1) * 0.35 + ar);
+  }
+  const mean = raw.reduce((a, b) => a + b, 0) / N;
+  const sd = Math.sqrt(raw.reduce((a, b) => a + (b - mean) ** 2, 0) / N);
+  const sgi = raw.map(v => (v - mean) / sd);
+  const THR = -1, LO = -3, HI = 3;
+
+  const s = document.getElementById('hydro');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let first = true, lastW = 0, lastH = 0;
+
+  const draw = () => {
+    const W = s.clientWidth, H = s.clientHeight;
+    if (!W || !H || (W === lastW && H === lastH)) return;
+    lastW = W; lastH = H;
+    const padB = 24;
+    const x = i => (i / (N - 1)) * W;
+    const y = v => ((HI - v) / (HI - LO)) * (H - padB);
+    const pts = sgi.map((v, i) => [x(i), y(v)]);
+    const line = 'M' + pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L');
+
+    let dry = '', run = [];
+    const yT = y(THR);
+    const flush = () => {
+      if (run.length) {
+        dry += 'M' + run[0][0].toFixed(1) + ',' + yT + 'L' + run.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L') + 'L' + run[run.length - 1][0].toFixed(1) + ',' + yT + 'Z';
+        run = [];
+      }
+    };
+    sgi.forEach((v, i) => { if (v < THR) run.push(pts[i]); else flush(); });
+    flush();
+
+    const narrow = W < 520;
+    const step = narrow ? 10 : 5;
+    let ticks = '';
+    for (let yr = 2000; yr < start + N / 12; yr += step) {
+      const tx = x((yr - start) * 12);
+      ticks += `<text class="tick" x="${tx.toFixed(1)}" y="${H - 4}" text-anchor="middle">${yr}</text>`;
+    }
+    const anim = first && !reduce ? ' anim' : '';
+    s.innerHTML =
+      `<line class="zero" x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}"/>` +
+      `<line class="thr" x1="0" x2="${W}" y1="${yT}" y2="${yT}"/>` +
+      `<path class="dry${anim}" d="${dry}"/>` +
+      `<path class="trace${anim}" d="${line}"/>` +
+      `<rect x="${W - (narrow ? 128 : 178)}" y="${yT - 11}" width="${narrow ? 128 : 178}" height="22" fill="var(--water)"/>` +
+      `<text class="lab" x="${W - 6}" y="${yT + 5}" text-anchor="end">${narrow ? 'Drought threshold' : 'Drought threshold (SGI −1)'}</text>` +
+      ticks;
+    const tr = s.querySelector('.trace');
+    if (anim) tr.style.setProperty('--len', Math.ceil(tr.getTotalLength()));
+    first = false;
+  };
+  const ro = new ResizeObserver(draw);
+  ro.observe(s);
+}
+</script>
+</body>
+</html>
