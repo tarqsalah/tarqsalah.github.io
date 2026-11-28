@@ -132,6 +132,29 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   nav{order:3;flex-basis:100%}
 }
 nav a[lang=ar]{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",sans-serif}
+
+/* path and awards */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr);gap:6px 32px;padding:22px 0;border-top:1px solid var(--rule)}
+.tl li:last-child{border-bottom:1px solid var(--rule)}
+.tl .when{color:var(--soft);font-size:15px;font-variant-numeric:tabular-nums;padding-top:3px}
+.tl h3{font-size:20px;line-height:1.35}
+.tl .org{color:var(--water);font-weight:600;font-size:15px}
+.tl p{margin:6px 0 0;color:var(--soft);font-size:16px;max-width:46em}
+.kind{display:inline-block;font-family:"IBM Plex Sans",sans-serif;font-size:12px;font-weight:500;padding:1px 10px;border-radius:999px;background:var(--panel);color:var(--soft);margin-inline-start:10px;vertical-align:middle}
+.kind.edu{background:var(--sandbg)}
+.subh{font-size:22px;margin:0 0 14px}
+.honours{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:40px}
+.honour{background:var(--sandbg);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.honour .y{font-family:Alexandria;font-weight:800;font-size:30px;line-height:1.1;color:var(--water)}
+.honour b{font-family:Alexandria;font-size:17px;line-height:1.35}
+.honour span{color:var(--soft);font-size:14px;line-height:1.5}
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.certs li{border:1px solid var(--rule);border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;gap:2px}
+.certs b{font-weight:600;font-size:16px;line-height:1.4}
+.certs span{color:var(--soft);font-size:14px}
+@media(max-width:980px){.honours,.certs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:760px){.tl li{grid-template-columns:minmax(0,1fr)}.certs{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -142,6 +165,8 @@ nav a[lang=ar]{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",sans-serif}
     <nav aria-label="Main menu">
       <ul>
         <li><a href="#lives">Lives</a></li>
+        <li><a href="#path">Path</a></li>
+        <li><a href="#awards">Awards</a></li>
         <li><a href="#writing">Writing</a></li>
         <li><a href="#community">Community</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -185,6 +210,54 @@ nav a[lang=ar]{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",sans-serif}
       </div>
       <div class="lives" role="tablist" aria-label="My lives" id="tabs"></div>
       <div class="stage" role="tabpanel" id="stage" tabindex="0"></div>
+    </div>
+  </section>
+
+  <section class="band" id="path">
+    <div class="wrap">
+      <div class="head">
+        <h2>The path, in work and study</h2>
+        <p>From Khartoum to Dublin, newest first.</p>
+      </div>
+      <ol class="tl">
+        <li><span class="when">Nov 2026 – now</span><div><h3>DBO Technical Engineer<span class="kind">Work</span></h3><span class="org">Uisce Éireann</span><p>Delivering Design-Build-Operate contracts for treatment plants in the East region, including Ringsend Wastewater Treatment Plant and Vartry Water Treatment Plant.</p></div></li>
+        <li><span class="when">Sep 2026 – now</span><div><h3>Tutor and Senior Demonstrator<span class="kind">Work</span></h3><span class="org">Civil and Structural Engineering, TU Dublin (part-time)</span><p>Supporting engineering students with their courses, assignments and thesis projects.</p></div></li>
+        <li><span class="when">Sep 2025 – Nov 2026</span><div><h3>Graduate Engineer<span class="kind">Work</span></h3><span class="org">Uisce Éireann</span><p>On the Ringsend team: asset management and operational oversight of wastewater pumping stations, with GIS analysis.</p></div></li>
+        <li><span class="when">Sep 2023 – Jan 2026</span><div><h3>Researcher<span class="kind">Work</span></h3><span class="org">TU Dublin</span><p>Studied how Irish groundwater responds to extreme climate such as the 2018 summer drought, and developed an early warning system for groundwater drought.</p></div></li>
+        <li><span class="when">2023 – 2025</span><div><h3>MPhil in Civil Engineering<span class="kind edu">Study</span></h3><span class="org">TU Dublin</span><p>Thesis: A Machine Learning Framework for Characterising and Predicting Groundwater Drought in Ireland. Funded by a Geological Survey Ireland scholarship.</p></div></li>
+        <li><span class="when">Mar – Sep 2023</span><div><h3>Planning Engineer<span class="kind">Work</span></h3><span class="org">Kenana Engineering and Technical Services, Khartoum</span><p>A project charter for a sugar refinery, a work breakdown structure for a sugar packaging factory, and cost monitoring for an agricultural development project.</p></div></li>
+        <li><span class="when">Mar 2021 – Feb 2023</span><div><h3>Planning Engineer<span class="kind">Work</span></h3><span class="org">RIDA Group, Bahri</span><p>Planning and tracking a water supply scheme carrying 7,200 m³/day over 19 km, alongside conceptual design, feasibility studies and bid evaluation.</p></div></li>
+        <li><span class="when">2014 – 2020</span><div><h3>BSc in Civil Engineering, First Class<span class="kind edu">Study</span></h3><span class="org">University of Khartoum</span><p>Best Final Year Project Award.</p></div></li>
+        <li><span class="when">2014 – 2015</span><div><h3>King Saud University<span class="kind edu">Study</span></h3><span class="org">Riyadh</span><p>On a university academic scholarship.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="awards">
+    <div class="wrap">
+      <div class="head">
+        <h2>Awards and certificates</h2>
+        <p>Recognition along the way, and the courses that keep me learning.</p>
+      </div>
+      <h3 class="subh">Awards and scholarships</h3>
+      <div class="honours">
+        <div class="honour"><span class="y">2025</span><b>Student Poster Award</b><span>Irish Geological Association, IGRM 2025</span></div>
+        <div class="honour"><span class="y">2023</span><b>Research Master's Scholarship</b><span>Geological Survey Ireland</span></div>
+        <div class="honour"><span class="y">2020</span><b>Best Final Year Project Award</b><span>University of Khartoum</span></div>
+        <div class="honour"><span class="y">2014</span><b>Academic Scholarship</b><span>King Saud University</span></div>
+      </div>
+      <h3 class="subh">Certificates</h3>
+      <ul class="certs">
+        <li><b>Aerobic Granular Sludge Technology for Wastewater Treatment</b><span>Delft University of Technology · 2026</span></li>
+        <li><b>Machine Learning Specialization</b><span>DeepLearning.AI · 2023</span></li>
+        <li><b>R Programming</b><span>Johns Hopkins University · 2024</span></li>
+        <li><b>The Data Scientist’s Toolbox</b><span>Johns Hopkins University · 2024</span></li>
+        <li><b>Fundamentals of GIS</b><span>University of California, Davis · 2023</span></li>
+        <li><b>McKinsey Forward Program</b><span>McKinsey &amp; Company · 2023</span></li>
+        <li><b>Data Science and Mathematics</b><span>365 Data Science · 2024</span></li>
+        <li><b>Ask Questions to Make Data-Driven Decisions</b><span>Coursera · 2023</span></li>
+        <li><b>Household Water Treatment and Safe Storage</b><span>Coursera · 2022</span></li>
+      </ul>
     </div>
   </section>
 
@@ -255,24 +328,24 @@ nav a[lang=ar]{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",sans-serif}
   const lives = [
     {id:'eng', n:'2', r:'The engineer', u:'treatment plants in my care',
      h:'Technical engineer for Design-Build-Operate contracts',
-     p:["Since November 2026 I've been a DBO Technical Engineer at Uisce Éireann, following the delivery of projects at water and wastewater treatment plants in the East region of Ireland.","Before that I was a Graduate Civil Engineer in the Infrastructure Delivery Directorate, on the Ringsend team. I joined the company in September 2025."],
-     f:[['Ringsend',"Ireland's largest wastewater treatment plant"],['Vartry','A drinking water treatment plant'],['Before that','Years in planning and cost engineering']]},
-    {id:'res', n:'3', r:'The researcher', u:'international conferences in 2025',
+     p:["Since November 2026 I've been a DBO Technical Engineer at Uisce Éireann, following the delivery of projects at water and wastewater treatment plants in the East region of Ireland.","Before that I was a Graduate Engineer in the Infrastructure Delivery Directorate, on the Ringsend team. I joined the company in September 2025.","To understand Ringsend from the inside, I completed TU Delft's Aerobic Granular Sludge course, taught by the technology's inventor, Mark van Loosdrecht."],
+     f:[['Ringsend',"Ireland's largest wastewater treatment plant, and one of the largest aerobic granular sludge plants in the world"],['Vartry','A drinking water treatment plant'],['Before that','Planning a 7,200 m³/day water supply scheme over 19 km']]},
+    {id:'res', n:'5', r:'The researcher', u:'conferences where I presented my work',
      h:"Ireland's first early warning model for groundwater drought",
-     p:['In my research MPhil at TU Dublin, funded by Geological Survey Ireland, I built a model that predicts groundwater drought using an ensemble of machine learning models and the Standardised Groundwater Index (SGI).','The paper was published open access with Dr Ahmed Elssidig Nasr and Paul Hynds.'],
-     f:[['EGU 2025, Vienna','Talk: predicting groundwater drought in Ireland'],['Environ 2025 and IGRM 2025','A talk and a scientific poster'],['Award','Irish Geological Association Student Poster Award']], chart:true},
+     p:['In my research MPhil at TU Dublin, funded by Geological Survey Ireland, I built a model that predicts groundwater drought using an ensemble of machine learning models and the Standardised Groundwater Index (SGI).','It is the first national study to define and predict groundwater drought in the Republic of Ireland, published open access in Ecological Informatics with Dr Ahmed Elssidig Nasr and Prof. Paul Hynds.','I presented the results at EGU 2025, Environ 2025, IGRM 2025, NHC 2024 and Geoscience 2024.'],
+     f:[['EGU 2025, Vienna','Predicting groundwater drought in Ireland using a machine learning ensemble'],['Environ 2025','Defining groundwater drought in Ireland: threshold level vs standardised methods'],['IGRM 2025','Early warning groundwater drought modelling ensemble, and the Student Poster Award'],['Earlier','A 2021 paper on a surcharged-flow measurement device for Khartoum sewers']], chart:true},
     {id:'code', n:'94', r:'The programmer', u:'monitoring stations whose data downloads I automated',
      h:'Data before the model',
      p:['I write in R most of the time: cleaning data, building models, and turning code into clean R Markdown notebooks that others can rerun easily.',"I built an n8n workflow that automatically pulls groundwater level data from the EPA's KiWIS API."],
-     f:[['Models','Random Forest, XGBoost, SMOTEBoost and RUSBoost'],['Tools','R, RStudio, ArcGIS and n8n'],['Repository','The paper code on GitHub, fully documented']]},
+     f:[['Models','Random Forest, XGBoost, SMOTEBoost and RUSBoost'],['Tools','R, RStudio, ArcGIS, n8n, AutoCAD and Primavera P6'],['Certificates','Machine Learning Specialization (DeepLearning.AI) and R Programming (Johns Hopkins)']]},
     {id:'com', n:'3', r:'The community member', u:'offices in our society',
      h:'Nobody gets there alone',
      p:['I help run Sudanese Scholars Ireland, and I volunteer to help younger students with their first steps.','I believe curiosity, collaboration and creativity are what build a more resilient future.'],
-     f:[['The society','Member of the executive office in its first term'],['Volunteering','Mentoring new students']]},
+     f:[['The society','Member of the executive office in its first term'],['Teaching','Tutor and senior demonstrator at TU Dublin'],['Volunteering','Mentoring new students']]},
     {id:'life', n:'4', r:'Beyond work', u:'hobbies that keep me balanced',
      h:'Walking, football, swimming and poetry',
      p:["Outside work you'll find me on a walking trail, at a football match, in the pool, or with a book of poetry.",'I was born in Sudan, started school in Saudi Arabia, went back to Khartoum, and now Dublin. Every stop added something.'],
-     f:[['Hobbies','Walking, football, swimming, reading poetry']]}
+     f:[['Hobbies','Walking, football, swimming, reading poetry'],['Languages','Arabic (native) and English']]}
   ];
   const tabs = document.getElementById('tabs'), stage = document.getElementById('stage');
   tabs.innerHTML = lives.map((l,i)=>`<button class="life" role="tab" id="t-${l.id}" aria-controls="stage" aria-selected="${i===0}" tabindex="${i===0?0:-1}"><span class="n">${l.n}</span><span class="r">${l.r}</span><span class="u">${l.u}</span></button>`).join('');
