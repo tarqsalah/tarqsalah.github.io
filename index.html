@@ -133,6 +133,29 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   .posts{grid-template-columns:minmax(0,1fr)}
   nav{order:3;flex-basis:100%}
 }
+
+/* path and awards */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr);gap:6px 32px;padding:22px 0;border-top:1px solid var(--rule)}
+.tl li:last-child{border-bottom:1px solid var(--rule)}
+.tl .when{color:var(--soft);font-size:15px;font-variant-numeric:tabular-nums;padding-top:3px}
+.tl h3{font-size:20px;line-height:1.45}
+.tl .org{color:var(--water);font-weight:600;font-size:15px}
+.tl p{margin:6px 0 0;color:var(--soft);font-size:16px;max-width:46em}
+.kind{display:inline-block;font-family:"IBM Plex Sans Arabic","IBM Plex Sans",sans-serif;font-size:12px;font-weight:500;padding:1px 10px;border-radius:999px;background:var(--panel);color:var(--soft);margin-inline-start:10px;vertical-align:middle}
+.kind.edu{background:var(--sandbg)}
+.subh{font-size:22px;margin:0 0 14px}
+.honours{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:40px}
+.honour{background:var(--sandbg);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.honour .y{font-family:Alexandria;font-weight:800;font-size:30px;line-height:1.1;color:var(--water)}
+.honour b{font-family:Alexandria;font-size:17px;line-height:1.45}
+.honour span{color:var(--soft);font-size:14px;line-height:1.5}
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.certs li{border:1px solid var(--rule);border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;gap:2px}
+.certs b{font-weight:600;font-size:16px;line-height:1.45}
+.certs span{color:var(--soft);font-size:14px}
+@media(max-width:980px){.honours,.certs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:760px){.tl li{grid-template-columns:minmax(0,1fr)}.certs{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -143,6 +166,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     <nav aria-label="القائمة الرئيسية">
       <ul>
         <li><a href="#lives">حيواتي</a></li>
+        <li><a href="#path">المسار</a></li>
+        <li><a href="#awards">الجوائز</a></li>
         <li><a href="#writing">الكتابة</a></li>
         <li><a href="#community">المجتمع</a></li>
         <li><a href="#contact">التواصل</a></li>
@@ -186,6 +211,54 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       </div>
       <div class="lives" role="tablist" aria-label="حيواتي" id="tabs"></div>
       <div class="stage" role="tabpanel" id="stage" tabindex="0"></div>
+    </div>
+  </section>
+
+  <section class="band" id="path">
+    <div class="wrap">
+      <div class="head">
+        <h2>المسار: عملٌ ودراسة</h2>
+        <p>من الخرطوم إلى دبلن، من الأحدث إلى الأقدم.</p>
+      </div>
+      <ol class="tl">
+        <li><span class="when">نوفمبر ٢٠٢٦ – الآن</span><div><h3>مهندس تقني لعقود DBO<span class="kind">عمل</span></h3><span class="org lat">Uisce Éireann</span><p>تسليم عقود التصميم والبناء والتشغيل لمحطات المعالجة في المنطقة الشرقية، ومنها محطة رينجسند لمعالجة الصرف الصحي ومحطة فارتري لمعالجة المياه.</p></div></li>
+        <li><span class="when">سبتمبر ٢٠٢٦ – الآن</span><div><h3>مدرّس ومشرف عملي أول<span class="kind">عمل</span></h3><span class="org">قسم الهندسة المدنية والإنشائية، <span class="lat">TU Dublin</span> (دوام جزئي)</span><p>أساعد طلاب الهندسة في المقررات والواجبات ومشاريع التخرج.</p></div></li>
+        <li><span class="when">سبتمبر ٢٠٢٥ – نوفمبر ٢٠٢٦</span><div><h3>مهندس مدني متدرب<span class="kind">عمل</span></h3><span class="org lat">Uisce Éireann</span><p>ضمن فريق رينجسند: إدارة الأصول والإشراف التشغيلي على محطات ضخ الصرف الصحي، مع تحليل نظم المعلومات الجغرافية.</p></div></li>
+        <li><span class="when">سبتمبر ٢٠٢٣ – يناير ٢٠٢٦</span><div><h3>باحث<span class="kind">عمل</span></h3><span class="org lat">TU Dublin</span><p>درست استجابة المياه الجوفية الأيرلندية للظروف المناخية القاسية مثل صيف ٢٠١٨، وطوّرت نظام إنذار مبكر للجفاف الجوفي.</p></div></li>
+        <li><span class="when">٢٠٢٣ – ٢٠٢٥</span><div><h3>ماجستير الفلسفة في الهندسة المدنية<span class="kind edu">دراسة</span></h3><span class="org lat">TU Dublin</span><p>أطروحتي: إطار تعلّم آلي لتوصيف الجفاف الجوفي في أيرلندا والتنبؤ به، بمنحة من هيئة المسح الجيولوجي الأيرلندية.</p></div></li>
+        <li><span class="when">مارس – سبتمبر ٢٠٢٣</span><div><h3>مهندس تخطيط<span class="kind">عمل</span></h3><span class="org"><span class="lat">Kenana Engineering and Technical Services</span>، الخرطوم</span><p>ميثاق مشروع لمصفاة سكر، وهيكل تجزئة العمل لمصنع تعبئة سكر، ومتابعة تكاليف مشروع تنمية زراعية.</p></div></li>
+        <li><span class="when">مارس ٢٠٢١ – فبراير ٢٠٢٣</span><div><h3>مهندس تخطيط<span class="kind">عمل</span></h3><span class="org"><span class="lat">RIDA Group</span>، بحري</span><p>تخطيط ومتابعة مشروع إمداد مياه ينقل ٧٬٢٠٠ م³ يومياً لمسافة ١٩ كم، إلى جانب التصميم المبدئي ودراسات الجدوى وتقييم العطاءات.</p></div></li>
+        <li><span class="when">٢٠١٤ – ٢٠٢٠</span><div><h3>بكالوريوس الهندسة المدنية، مرتبة الشرف الأولى<span class="kind edu">دراسة</span></h3><span class="org">جامعة الخرطوم</span><p>جائزة أفضل مشروع تخرج.</p></div></li>
+        <li><span class="when">٢٠١٤ – ٢٠١٥</span><div><h3>جامعة الملك سعود<span class="kind edu">دراسة</span></h3><span class="org">الرياض</span><p>بمنحة أكاديمية من الجامعة.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="awards">
+    <div class="wrap">
+      <div class="head">
+        <h2>جوائز وشهادات</h2>
+        <p>تقديرٌ على الطريق، ودوراتٌ تُبقيني أتعلّم.</p>
+      </div>
+      <h3 class="subh">الجوائز والمنح</h3>
+      <div class="honours">
+        <div class="honour"><span class="y">٢٠٢٥</span><b>جائزة الملصق الطلابي</b><span>الجمعية الجيولوجية الأيرلندية، <span class="lat">IGRM 2025</span></span></div>
+        <div class="honour"><span class="y">٢٠٢٣</span><b>منحة الماجستير البحثي</b><span>هيئة المسح الجيولوجي الأيرلندية</span></div>
+        <div class="honour"><span class="y">٢٠٢٠</span><b>جائزة أفضل مشروع تخرج</b><span>جامعة الخرطوم</span></div>
+        <div class="honour"><span class="y">٢٠١٤</span><b>منحة أكاديمية</b><span>جامعة الملك سعود</span></div>
+      </div>
+      <h3 class="subh">الشهادات</h3>
+      <ul class="certs">
+        <li><b class="lat">Aerobic Granular Sludge Technology for Wastewater Treatment</b><span>جامعة دلفت للتكنولوجيا · ٢٠٢٦</span></li>
+        <li><b class="lat">Machine Learning Specialization</b><span><span class="lat">DeepLearning.AI</span> · ٢٠٢٣</span></li>
+        <li><b class="lat">R Programming</b><span>جامعة جونز هوبكنز · ٢٠٢٤</span></li>
+        <li><b class="lat">The Data Scientist’s Toolbox</b><span>جامعة جونز هوبكنز · ٢٠٢٤</span></li>
+        <li><b class="lat">Fundamentals of GIS</b><span>جامعة كاليفورنيا، ديفيس · ٢٠٢٣</span></li>
+        <li><b class="lat">McKinsey Forward Program</b><span>ماكنزي آند كومباني · ٢٠٢٣</span></li>
+        <li><b class="lat">Data Science and Mathematics</b><span><span class="lat">365 Data Science</span> · ٢٠٢٤</span></li>
+        <li><b class="lat">Ask Questions to Make Data-Driven Decisions</b><span><span class="lat">Coursera</span> · ٢٠٢٣</span></li>
+        <li><b class="lat">Household Water Treatment and Safe Storage</b><span><span class="lat">Coursera</span> · ٢٠٢٢</span></li>
+      </ul>
     </div>
   </section>
 
@@ -257,24 +330,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   const lives = [
     {id:'eng', n:'٢', r:'المهندس', u:'محطتا معالجة في عهدتي',
      h:'مهندس تقني لعقود التصميم والبناء والتشغيل',
-     p:['منذ نوفمبر ٢٠٢٦ أعمل مهندساً تقنياً لعقود DBO في Uisce Éireann، أتابع تسليم مشاريع محطات معالجة المياه والصرف الصحي في المنطقة الشرقية من أيرلندا.','قبلها كنت مهندساً مدنياً متدرباً في إدارة تسليم البنية التحتية، ضمن فريق رينجسند. انضممت إلى الشركة في سبتمبر ٢٠٢٥.'],
-     f:[['رينجسند','أكبر محطة لمعالجة الصرف الصحي في أيرلندا'],['فارتري','محطة لمعالجة مياه الشرب'],['قبل ذلك','سنوات في التخطيط وهندسة التكاليف']]},
-    {id:'res', n:'٣', r:'الباحث', u:'مؤتمرات دولية في ٢٠٢٥',
+     p:['منذ نوفمبر ٢٠٢٦ أعمل مهندساً تقنياً لعقود DBO في Uisce Éireann، أتابع تسليم مشاريع محطات معالجة المياه والصرف الصحي في المنطقة الشرقية من أيرلندا.','قبلها كنت مهندساً مدنياً متدرباً في إدارة تسليم البنية التحتية، ضمن فريق رينجسند. انضممت إلى الشركة في سبتمبر ٢٠٢٥.','ولأفهم رينجسند من الداخل، أكملت دورة الحمأة الحبيبية الهوائية من جامعة دلفت، التي يدرّسها مخترع التقنية مارك فان لوسدريخت.'],
+     f:[['رينجسند','أكبر محطة لمعالجة الصرف الصحي في أيرلندا، ومن أكبر محطات الحمأة الحبيبية الهوائية في العالم'],['فارتري','محطة لمعالجة مياه الشرب'],['قبل ذلك','تخطيط مشروع إمداد مياه بسعة ٧٬٢٠٠ م³ يومياً لمسافة ١٩ كم']]},
+    {id:'res', n:'٥', r:'الباحث', u:'مؤتمرات عرضت فيها بحثي',
      h:'أول نموذج إنذار مبكر للجفاف الجوفي في أيرلندا',
-     p:['في ماجستيري البحثي في TU Dublin، بتمويل من هيئة المسح الجيولوجي الأيرلندية، بنيت نموذجاً يتنبأ بالجفاف الجوفي باستخدام مجموعة من نماذج تعلّم الآلة ومؤشر المياه الجوفية المعياري SGI.','نُشرت الورقة بوصول مفتوح مع د. أحمد الصديق نصر وبول هايندز.'],
-     f:[['EGU 2025، فيينا','عرض: التنبؤ بالجفاف الجوفي في أيرلندا'],['Environ 2025 و IGRM 2025','عرض وملصق علمي'],['جائزة','جائزة الملصق الطلابي من الجمعية الجيولوجية الأيرلندية']], chart:true},
+     p:['في ماجستيري البحثي في TU Dublin، بتمويل من هيئة المسح الجيولوجي الأيرلندية، بنيت نموذجاً يتنبأ بالجفاف الجوفي باستخدام مجموعة من نماذج تعلّم الآلة ومؤشر المياه الجوفية المعياري SGI.','هي أول دراسة وطنية تعرّف الجفاف الجوفي وتتنبأ به في جمهورية أيرلندا، ونُشرت بوصول مفتوح في مجلة Ecological Informatics مع د. أحمد الصديق نصر والبروفيسور بول هايندز.','عرضت النتائج في EGU 2025 و Environ 2025 و IGRM 2025 و NHC 2024 و Geoscience 2024.'],
+     f:[['EGU 2025، فيينا','التنبؤ بالجفاف الجوفي في أيرلندا بمجموعة نماذج تعلّم آلي'],['Environ 2025','تعريف الجفاف الجوفي: مقارنة بين طريقة مستوى العتبة والمؤشر المعياري'],['IGRM 2025','نموذج إنذار مبكر للجفاف الجوفي، وجائزة الملصق الطلابي'],['قبلها','ورقة منشورة في ٢٠٢١ عن جهاز لقياس التدفق المضغوط في شبكة صرف الخرطوم']], chart:true},
     {id:'code', n:'٩٤', r:'المبرمج', u:'محطة رصد أتمتُّ تنزيل بياناتها',
      h:'البيانات قبل النموذج',
      p:['أكتب بلغة R معظم الوقت: تنظيف البيانات، وبناء النماذج، وتحويل الكود إلى دفاتر R Markdown نظيفة يسهل على غيري إعادة تشغيلها.','بنيت سير عمل في n8n يسحب بيانات مستويات المياه الجوفية تلقائياً من واجهة KiWIS التابعة لوكالة حماية البيئة الأيرلندية.'],
-     f:[['النماذج','Random Forest و XGBoost و SMOTEBoost و RUSBoost'],['الأدوات','R و RStudio و ArcGIS و n8n'],['المستودع','كود الورقة على GitHub مع توثيق كامل']]},
+     f:[['النماذج','Random Forest و XGBoost و SMOTEBoost و RUSBoost'],['الأدوات','R و RStudio و ArcGIS و n8n و AutoCAD و Primavera P6'],['الشهادات','تخصص تعلّم الآلة من DeepLearning.AI، وبرمجة R من جامعة جونز هوبكنز']]},
     {id:'com', n:'٣', r:'ابن المجتمع', u:'مكاتب في جمعيتنا',
      h:'لا أحد يصل وحده',
      p:['أساعد في إدارة جمعية الطلاب والأكاديميين السودانيين في أيرلندا، وأتطوع لمساعدة الطلاب الأصغر في خطواتهم الأولى.','أؤمن أن الفضول والتعاون والإبداع هي ما يبني مستقبلاً أكثر صموداً.'],
-     f:[['الجمعية','عضو المكتب التنفيذي في دورتها الأولى'],['التطوع','إرشاد الطلاب الجدد']]},
+     f:[['الجمعية','عضو المكتب التنفيذي في دورتها الأولى'],['التدريس','مدرّس ومشرف عملي أول في TU Dublin'],['التطوع','إرشاد الطلاب الجدد']]},
     {id:'life', n:'٤', r:'خارج العمل', u:'هوايات تُبقيني متوازناً',
      h:'المشي والكرة والسباحة والشعر',
      p:['خارج العمل ستجدني على مسار مشي، أو في مباراة كرة قدم، أو في المسبح، أو مع ديوان شعر.','وُلدت في السودان، وبدأت المدرسة في السعودية، ثم عدت إلى الخرطوم، والآن دبلن. كل محطة أضافت شيئاً.'],
-     f:[['هوايات','المشي، كرة القدم، السباحة، قراءة الشعر']]}
+     f:[['هوايات','المشي، كرة القدم، السباحة، قراءة الشعر'],['اللغات','العربية (اللغة الأم) والإنجليزية']]}
   ];
   const tabs = document.getElementById('tabs'), stage = document.getElementById('stage');
   tabs.innerHTML = lives.map((l,i)=>`<button class="life" role="tab" id="t-${l.id}" aria-controls="stage" aria-selected="${i===0}" tabindex="${i===0?0:-1}"><span class="n">${l.n}</span><span class="r">${l.r}</span><span class="u">${l.u}</span></button>`).join('');
