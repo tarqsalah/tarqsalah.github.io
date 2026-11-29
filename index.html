@@ -158,6 +158,96 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 @media(max-width:760px){.tl li{grid-template-columns:minmax(0,1fr)}.certs{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
+
+   <style>
+  .g-filters{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 1.5rem}
+  .g-filter{font:inherit;font-size:.95rem;padding:.45rem 1.1rem;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+  .g-filter.is-on{background:var(--water);border-color:var(--water);color:#fff}
+  .g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+  .g-item{margin:0;position:relative;border-radius:20px;overflow:hidden;background:var(--bg);cursor:zoom-in;aspect-ratio:4/3}
+  .g-item[hidden]{display:none}
+  .g-item img,.g-item video,.g-ph{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+  .g-item:hover img,.g-item:hover video,.g-item:hover .g-ph{transform:scale(1.04)}
+  .g-ph{display:grid;place-items:center;color:var(--soft);background:linear-gradient(135deg,var(--sandbg),var(--panel));font-size:.9rem;letter-spacing:.05em}
+  .g-item figcaption{position:absolute;inset:auto 0 0 0;padding:1.6rem .9rem .7rem;color:#fff;font-size:.9rem;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+  .g-item[data-type=video]::after{content:"";position:absolute;top:50%;left:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,255,255,.9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%231d5f8a'/%3E%3C/svg%3E") center/26px no-repeat;pointer-events:none}
+  .g-box{border:0;padding:0;background:transparent;max-width:min(92vw,1100px);max-height:90vh}
+  .g-box::backdrop{background:rgba(6,16,22,.88)}
+  .g-box img,.g-box video{max-width:100%;max-height:82vh;display:block;margin:auto;border-radius:12px}
+  .g-box p{color:#fff;text-align:center;margin:.7rem 0 0}
+  .g-close{position:fixed;top:1rem;inset-inline-end:1rem;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#0f2a35;font-size:1.4rem;cursor:pointer}
+</style>
+<dialog class="g-box" id="g-box"><button class="g-close" type="button" aria-label="Close">×</button><div id="g-media"></div><p id="g-cap"></p></dialog>
+<script>
+  (function(){
+    var sec=document.getElementById('gallery'); if(!sec) return;
+    var box=document.getElementById('g-box'), media=document.getElementById('g-media'), cap=document.getElementById('g-cap');
+    sec.querySelectorAll('.g-filter').forEach(function(b){
+      b.addEventListener('click',function(){
+        sec.querySelectorAll('.g-filter').forEach(function(x){x.classList.toggle('is-on',x===b)});
+        sec.querySelectorAll('.g-item').forEach(function(it){it.hidden=!(b.dataset.f==='all'||it.dataset.type===b.dataset.f)});
+      });
+    });
+    sec.querySelectorAll('.g-item').forEach(function(it){
+      it.addEventListener('click',function(){
+        var src=it.querySelector('img,video'); if(!src) return;
+        var el=src.tagName==='VIDEO'?Object.assign(document.createElement('video'),{src:src.currentSrc||src.src,controls:true,autoplay:true,playsInline:true}):Object.assign(document.createElement('img'),{src:src.currentSrc||src.src,alt:src.alt});
+        media.replaceChildren(el); cap.textContent=(it.querySelector('figcaption')||{}).textContent||''; box.showModal();
+      });
+    });
+    function close(){box.close()}
+    box.querySelector('.g-close').addEventListener('click',close);
+    box.addEventListener('click',function(e){if(e.target===box)close()});
+    box.addEventListener('close',function(){media.replaceChildren()});
+  })();
+</script>
+
+<style>
+  .g-filters{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 1.5rem}
+  .g-filter{font:inherit;font-size:.95rem;padding:.45rem 1.1rem;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+  .g-filter.is-on{background:var(--water);border-color:var(--water);color:#fff}
+  .g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+  .g-item{margin:0;position:relative;border-radius:20px;overflow:hidden;background:var(--bg);cursor:zoom-in;aspect-ratio:4/3}
+  .g-item[hidden]{display:none}
+  .g-item img,.g-item video,.g-ph{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+  .g-item:hover img,.g-item:hover video,.g-item:hover .g-ph{transform:scale(1.04)}
+  .g-ph{display:grid;place-items:center;color:var(--soft);background:linear-gradient(135deg,var(--sandbg),var(--panel));font-size:.9rem;letter-spacing:.05em}
+  .g-item figcaption{position:absolute;inset:auto 0 0 0;padding:1.6rem .9rem .7rem;color:#fff;font-size:.9rem;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+  .g-item[data-type=video]::after{content:"";position:absolute;top:50%;left:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,255,255,.9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%231d5f8a'/%3E%3C/svg%3E") center/26px no-repeat;pointer-events:none}
+  .g-box{border:0;padding:0;background:transparent;max-width:min(92vw,1100px);max-height:90vh}
+  .g-box::backdrop{background:rgba(6,16,22,.88)}
+  .g-box img,.g-box video{max-width:100%;max-height:82vh;display:block;margin:auto;border-radius:12px}
+  .g-box p{color:#fff;text-align:center;margin:.7rem 0 0}
+  .g-close{position:fixed;top:1rem;inset-inline-end:1rem;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#0f2a35;font-size:1.4rem;cursor:pointer}
+</style>
+   
+<dialog class="g-box" id="g-box"><button class="g-close" type="button" aria-label="Close">×</button><div id="g-media"></div><p id="g-cap"></p></dialog>
+<script>
+  (function(){
+    var sec=document.getElementById('gallery'); if(!sec) return;
+    var box=document.getElementById('g-box'), media=document.getElementById('g-media'), cap=document.getElementById('g-cap');
+    sec.querySelectorAll('.g-filter').forEach(function(b){
+      b.addEventListener('click',function(){
+        sec.querySelectorAll('.g-filter').forEach(function(x){x.classList.toggle('is-on',x===b)});
+        sec.querySelectorAll('.g-item').forEach(function(it){it.hidden=!(b.dataset.f==='all'||it.dataset.type===b.dataset.f)});
+      });
+    });
+    sec.querySelectorAll('.g-item').forEach(function(it){
+      it.addEventListener('click',function(){
+        var src=it.querySelector('img,video'); if(!src) return;
+        var el=src.tagName==='VIDEO'?Object.assign(document.createElement('video'),{src:src.currentSrc||src.src,controls:true,autoplay:true,playsInline:true}):Object.assign(document.createElement('img'),{src:src.currentSrc||src.src,alt:src.alt});
+        media.replaceChildren(el); cap.textContent=(it.querySelector('figcaption')||{}).textContent||''; box.showModal();
+      });
+    });
+    function close(){box.close()}
+    box.querySelector('.g-close').addEventListener('click',close);
+    box.addEventListener('click',function(e){if(e.target===box)close()});
+    box.addEventListener('close',function(){media.replaceChildren()});
+  })();
+</script>
+
+
+   
 <body>
 
 <header>
@@ -298,7 +388,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       </ul>
     </div>
   </section>
-
+   
+<section class="band" id="gallery" style="background:var(--panel)">
+  <div class="wrap">
+    <div class="head">
+      <h2>Gallery</h2>
+      <p>Photos and videos from sites, research and community life.</p>
+    </div>
+    <div class="g-filters" role="group" aria-label="Filter gallery">
+      <button type="button" class="g-filter is-on" data-f="all">All</button>
+      <button type="button" class="g-filter" data-f="photo">Photos</button>
+      <button type="button" class="g-filter" data-f="video">Videos</button>
+    </div>
+    <div class="g-grid">
+       
   <section class="band contact" id="contact">
     <div class="wrap">
       <h2>تعال نتحدث</h2>
@@ -389,5 +492,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   mode.addEventListener('click',()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme);}catch(e){} label();});
 }
 </script>
+
+       
 </body>
 </html>
